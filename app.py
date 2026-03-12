@@ -261,8 +261,12 @@ def main_app():
                     if r["video"] and os.path.exists(r["video"]):
                         st.video(r["video"])
 
+                    st.markdown("**Ingredients:**")
                     st.write(r["ingredients"])
+
+                    st.markdown("**Steps:**")
                     st.write(r["steps"])
+
                     st.divider()
 
             if not found:
