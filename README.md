@@ -19,7 +19,7 @@ Save ingredients and instructions, browse recipe cards, and find ideas from ingr
 
 **Local educational project · No paid API · No GPU required**
 
-[Overview](#overview) · [Screenshots](#genuine-application-screenshots) · [Setup](#installation--isolated-local-setup) · [Start](#quick-start--windows) · [Limitations](#existing-limitations)
+[Overview](#overview) · [Screenshots](#genuine-application-screenshots) · [Setup](#first-time-setup--windows) · [Start](#windows-quick-launch) · [Limitations](#existing-limitations)
 
 > **What the assistant actually does:** the interface calls it “AI Assistant.” It matches your question against saved recipes using keywords, a small synonym/spelling dictionary and fuzzy recipe-name matching. It does **not** use a language model, generate new recipes or calculate nutritional advice.
 
@@ -97,7 +97,7 @@ Capture provenance and checksums: [SCREENSHOTS.json](docs/SCREENSHOTS.json). The
 | `re` / `difflib` | Text normalization, matching and fuzzy recipe-name comparison. |
 | HTML / CSS | Existing Streamlit styling and background presentation. |
 
-The root `requirements.txt` lists `gtts`; `images/requirements.txt` lists `streamlit`. The inspected active code does not use `gtts` or provide speech output. The setup below explicitly installs Streamlit because the root requirements alone are insufficient.
+The root `requirements.txt` includes the required Streamlit dependency and retains the original `gtts` entry. `images/requirements.txt` is a legacy Streamlit declaration; the root file is sufficient for the first-time setup below. The inspected active code does not use `gtts` or provide speech output.
 
 ## Application workflow
 
@@ -123,54 +123,35 @@ The root `requirements.txt` lists `gtts`; `images/requirements.txt` lists `strea
 
 There is no separate React frontend, API server, trained ML model or LLM integration in this application.
 
-## Installation — isolated local setup
+## First-time setup — Windows
 
-**Windows prerequisites:** Python 3.11 with the `py` launcher, VS Code and an internet connection for the one-time dependency install. All later recipe operations and matching are local.
+Open the existing **recipe-card-finder** project folder in VS Code, then choose **Terminal → New Terminal**. If you need a new checkout, first clone [this repository](https://github.com/rafeek0786/recipe-card-finder).
 
-The legacy application writes account, database and media files in its **current working folder**. For a fresh demo, prepare a separate folder containing only the three Python modules and original artwork. Do not copy an existing `users.json`, database or uploads; do not overwrite an existing demo folder. This isolates demonstration data; it does not strengthen the legacy authentication system.
+With Python 3.11 installed, run these commands **once for a new environment**:
 
-1. Clone the repository, or open your existing **recipe-card-finder** project folder in VS Code:
+```powershell
+py -3.11 -m venv "$env:LOCALAPPDATA\RecipeCardFinder\.venv"
+& "$env:LOCALAPPDATA\RecipeCardFinder\.venv\Scripts\python.exe" -m pip install -r requirements.txt
+```
 
-   ```powershell
-   git clone https://github.com/rafeek0786/recipe-card-finder.git
-   ```
+If you already created this environment and the application is running, do not recreate it. Use the second command only when installing updated requirements. If installation fails, resolve the reported error before launching.
 
-2. With that repository open, choose **Terminal → New Terminal** and run this one-time preparation:
+The root requirements now include **Streamlit 1.68.0**, which the original `gtts`-only file omitted. `gtts` is retained from the existing requirements, although the active application does not use it for speech. All other directly imported libraries are Python standard-library modules or the local `db.py` and `ai_bot.py` modules; no separate database server or AI model is required.
 
-   ```powershell
-   $recipeHome = Join-Path $env:LOCALAPPDATA 'RecipeCardFinder'
-   $recipeRun = Join-Path $recipeHome 'demo'
-   if (Test-Path -LiteralPath $recipeRun) { throw 'Demo folder already exists. Open it to resume; do not overwrite it.' }
-   New-Item -ItemType Directory -Path $recipeRun -Force | Out-Null
-   if (-not (Test-Path -LiteralPath "$recipeHome\.venv\Scripts\python.exe")) {
-       py -3.11 -m venv "$recipeHome\.venv"
-       if ($LASTEXITCODE -ne 0) { throw 'Environment creation failed. Do not continue.' }
-   }
-   & "$recipeHome\.venv\Scripts\python.exe" -m pip install "streamlit==1.68.0" -r requirements.txt
-   if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed. Do not start the application.' }
-   Copy-Item -LiteralPath app.py, db.py, ai_bot.py -Destination $recipeRun
-   Copy-Item -LiteralPath assets -Destination $recipeRun -Recurse
-   Write-Host "Setup complete. Open this folder in VS Code: $recipeRun"
-   ```
+## Windows Quick Launch
 
-This creates a dedicated environment rather than borrowing another project’s environment. It installs the existing requirements plus the tested Streamlit version. It does not install or alter anything in the other portfolio projects. A fresh dependency installation was **not** run during this documentation-only update; the application was verified using an existing Python 3.11 / Streamlit 1.68.0 environment.
+**Machine-specific commands:** these paths match the existing Windows project location. After opening VS Code’s terminal, run:
 
-## Quick Start — Windows
+```powershell
+Set-Location "$env:USERPROFILE\OneDrive\Desktop\projects\recipe-card-finder"
+& "$env:LOCALAPPDATA\RecipeCardFinder\.venv\Scripts\python.exe" -m streamlit run app.py --server.port 8606
+```
 
-**Machine-specific local setup:** use the demo folder prepared above. `%LOCALAPPDATA%` resolves to your own Windows account; the environment must first be created by the installation steps.
+**Browser:** [http://localhost:8606](http://localhost:8606)
 
-1. In VS Code, choose **File → Open Folder** and open `%LOCALAPPDATA%\RecipeCardFinder\demo`.
-2. Choose **Terminal → New Terminal**.
-3. Copy and run this **single startup command**:
+Wait for Streamlit’s startup message, then open the browser URL. Press **Ctrl+C** in the same terminal to stop. If the application is already running on port 8606, use that instance instead of starting a duplicate. For explicit loopback-only binding, append `--server.address 127.0.0.1` to the launch command.
 
-   ```powershell
-   & "$env:LOCALAPPDATA\RecipeCardFinder\.venv\Scripts\python.exe" -m streamlit run app.py --server.address 127.0.0.1 --server.port 8606 --server.headless true --browser.gatherUsageStats false
-   ```
-
-4. Open **[http://127.0.0.1:8606](http://127.0.0.1:8606)** in your browser after the server is ready. Browser opening is manual; there is no custom startup launcher.
-5. Press **Ctrl+C** in the same terminal to stop. Reuse the same folder next time to retain your demo records.
-
-If port 8606 is already in use, inspect the existing terminal instead of launching another instance. If `app.py` cannot be found, confirm VS Code opened the prepared **demo** folder. If Python cannot import Streamlit, complete the one-time environment setup. Keep the server on loopback; do not expose this legacy application to a LAN or the internet.
+The application uses the current project folder for `users.json`, `recipes.db`, `images/` and `videos/`. Launching this checkout resumes its existing local data. Keep account files, databases and uploads out of new commits; do not overwrite or delete them during setup. This legacy educational application is not intended for public hosting.
 
 ## Usage instructions
 
@@ -196,7 +177,7 @@ recipe-card-finder/
 ├── app.py                    # Streamlit UI and local account flow
 ├── ai_bot.py                 # Rule-based saved-recipe helper
 ├── db.py                     # SQLite operations
-├── requirements.txt          # Existing root dependency list (gtts)
+├── requirements.txt          # Streamlit plus retained gtts dependency
 ├── assets/                   # Original application background images
 ├── images/
 │   ├── requirements.txt      # Existing Streamlit dependency declaration
@@ -206,7 +187,7 @@ recipe-card-finder/
 └── docs/                     # Banner, logos, genuine captures and verification
 ```
 
-At runtime, `recipes.db`, `images/` and `videos/` are written under the **working folder**. Use the separate local demo folder above; keep its accounts, database and attachments out of Git. Existing repository data files were not copied, read for credentials or changed for this update.
+At runtime, `recipes.db`, `images/` and `videos/` are written under the **working folder**. Keep local accounts, databases and attachments out of new Git commits. No existing account or recipe data needs to be copied or reset for setup.
 
 ## Existing limitations
 
@@ -215,13 +196,15 @@ At runtime, `recipes.db`, `images/` and `videos/` are written under the **workin
 - **Simple matching:** the helper has a small English keyword/synonym vocabulary. It retrieves saved content; it can miss requests and has no conversational memory or generative model.
 - **Media and edits:** upload paths exist, but robust content validation, attachment cleanup and rename-collision handling are limited. Uploads and the admin workflow were not browser-tested in this audit.
 - **Original UI:** photographic backgrounds can reduce text contrast. Narrow-screen behavior was captured, but a full accessibility audit was not performed. No interface redesign was made.
-- **Dependency / release scope:** requirements are split across two locations. No clean-install, cross-platform compatibility, deployment benchmark or CI success is claimed. There is no configured CI workflow in this repository.
+- **Dependency / release scope:** install from the corrected root requirements. Cross-platform compatibility, production deployment and a full security audit are not verified. CI status is reported separately from local installation checks; no workflow is added by this correction.
 
 ## Verification & documentation assets
 
 The unchanged application was run in an isolated working folder. Browser checks passed for signup, login, recipe creation, gallery, search, suggestions, stored-step retrieval, owner editing and deletion. SQLite was queried after the operations to confirm the remaining demonstration record.
 
-See [the verification record](docs/VERIFICATION.md), [source snapshot](docs/SOURCE_SNAPSHOT.json), [screenshot inventory](docs/SCREENSHOTS.json) and [asset acknowledgements](docs/ASSET_NOTICES.md). The banner, logo and diagram are original documentation artwork; technology marks come from the credited Devicon collection. Documentation colors do not change the application’s UI.
+Current setup verification: a fresh Python 3.11 virtual environment installed successfully from the corrected root requirements; `pip check`, real application startup, signup/login, recipe CRUD, search and helper browser checks passed with isolated data on a separate test port. The existing running application and records were not altered.
+
+See [the original documentation verification record](docs/VERIFICATION.md), [original audit source snapshot](docs/SOURCE_SNAPSHOT.json), [screenshot inventory](docs/SCREENSHOTS.json) and [asset acknowledgements](docs/ASSET_NOTICES.md). The banner, logo and diagram are original documentation artwork; technology marks come from the credited Devicon collection. Documentation colors do not change the application’s UI.
 
 ## Author
 
