@@ -1,0 +1,12 @@
+{
+  "normalization": "UTF-8/LF for text; raw bytes for original artwork",
+  "sha256": {
+    "app.py": "54b068ca516d39d8e944f69d7ae81cc8a89132c359567299929f489d0727b4a8",
+    "db.py": "0bef73c932b546da2d115357fb4cfedc0a58c2559fd964121af87d8e89f13c8b",
+    "ai_bot.py": "5e53b27a6b558793420239cbb773e91fd22276fa256720fc370bbd9dc1967cfa",
+    "requirements.txt": "38582fb9587b89cf304b110f94262f1ca13c16c22402bd9f773182a693857192",
+    "images/requirements.txt": "57716129b9bb1b62e7474b384b2b5abeb8c83cd221bdcb001977d81c0c2d433c",
+    "assets/login_bg.jpg": "ccb8d01f2224cd23232b7022d28dee4deb64787a776a6473296e0752d0d6f584",
+    "assets/home_bg.jpg": "490bf339e9f51720e6a0bdad6b9fd1c12de1769d1ff67be42474f6d6fff55684"
+  }
+}

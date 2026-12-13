@@ -1,0 +1,27 @@
+[
+  {
+    "file": "docs/screenshots/assistant.jpg",
+    "sha256": "fb4c9c6189c9cfc4eedd04c0ed2efa02376d652ac4592041b7c6934d1e92596c",
+    "source": "Actual unchanged Streamlit application, isolated synthetic documentation account and recipes."
+  },
+  {
+    "file": "docs/screenshots/login.jpg",
+    "sha256": "10d7d7d3b58f67c2c70e35e63968daa4ea7ac969b4f621db5962849fce3714d0",
+    "source": "Actual unchanged Streamlit application, isolated synthetic documentation account and recipes."
+  },
+  {
+    "file": "docs/screenshots/mobile.jpg",
+    "sha256": "77dea271823ddbcb72dda3862d5d2a0406cff8b549b1cdcc67ba5fea346443a6",
+    "source": "Actual unchanged Streamlit application, isolated synthetic documentation account and recipes."
+  },
+  {
+    "file": "docs/screenshots/recipes.jpg",
+    "sha256": "a94dfdfdbe96c8ce6501e4530b230625ae494bea31d9f7231c39892022fd1adb",
+    "source": "Actual unchanged Streamlit application, isolated synthetic documentation account and recipes."
+  },
+  {
+    "file": "docs/screenshots/search.jpg",
+    "sha256": "3696530cbba3ab0f3419fecfb3483f0adca0beaea29b6b58ff314d064594ce5c",
+    "source": "Actual unchanged Streamlit application, isolated synthetic documentation account and recipes."
+  }
+]
